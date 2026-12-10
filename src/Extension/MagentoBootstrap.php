@@ -13,6 +13,7 @@ use Exception;
 use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
+use Magento\Store\Model\ScopeInterface;
 
 /**
  * Class MagentoBootstrap
@@ -55,7 +56,7 @@ class MagentoBootstrap extends Extension
 
         /** @var ScopeConfigInterface $scopeConfig */
         $scopeConfig = $objectManager->get(ScopeConfigInterface::class);
-        $baseUrl = $scopeConfig->getValue('web/unsecure/base_url');
+        $baseUrl = $scopeConfig->getValue('web/unsecure/base_url', ScopeInterface::SCOPE_STORE);
 
         $modules = $suite->getModules();
         foreach ($modules as $module) {
